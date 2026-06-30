@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Default Deny Gate
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Dynamic Reusable Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Role-based verification from both identity email claims and user directory
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == "trendzoneshopeg@gmail.com" || 
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "super_admin") ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin")
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Document Shape Validation helpers
+    function isValidUser(data) {
+      return data.keys().hasAll(['email', 'role']) && 
+             data.email is string && data.email.size() > 0 && data.email.size() <= 120 &&
+             (data.role == "super_admin" || data.role == "admin" || data.role == "customer" || data.role == "user");
+    }
+
+    function isValidLoginEvent(data) {
+      return data.keys().hasAll(['email', 'name', 'role', 'timestamp', 'ipAddress', 'userAgent']) &&
+             data.keys().size() == 6 &&
+             data.email is string && data.email.size() > 0 &&
+             data.name is string && data.name.size() > 0 &&
+             data.role is string &&
+             data.timestamp is string &&
+             data.ipAddress is string &&
+             data.userAgent is string;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['type', 'messageAr', 'messageEn', 'userName', 'email', 'timestamp', 'read']) &&
+             data.keys().size() == 7 &&
+             (data.type == "registration" || data.type == "login" || data.type == "wallet_update") &&
+             data.messageAr is string && data.messageAr.size() > 0 && data.messageAr.size() <= 250 &&
+             data.messageEn is string && data.messageEn.size() > 0 && data.messageEn.size() <= 250 &&
+             data.userName is string &&
+             data.email is string &&
+             data.timestamp is string &&
+             data.read is bool;
+    }
+
+    // --- Path Rules Match blocks ---
+
+    // 1. Users Directory (Protected with identity matching & Admin permission boundary)
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      
+      // Allow creation only if they are the true Google logged in owner
+      // Block self-assigned wallets and non-customer roles except for trendzoneshopeg@gmail.com
+      allow create: if isOwner(userId) && isValidId(userId) && isValidUser(request.resource.data) && (
+        (request.resource.data.email == "trendzoneshopeg@gmail.com" && request.resource.data.role == "super_admin") ||
+        (request.resource.data.email != "trendzoneshopeg@gmail.com" && (request.resource.data.role == "customer" || request.resource.data.role == "user"))
+      );
+
+      // Block customers from escalating their role
+      allow update: if isSignedIn() && isValidId(userId) && (
+        isAdmin() || (
+          isOwner(userId) && isValidUser(request.resource.data) &&
+          request.resource.data.role == resource.data.role
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // 2. Login Events Auditing (Write-only system log structure)
+    match /login_events/{eventId} {
+      allow get, list: if isAdmin();
+      
+      // Allow creation only of authenticated identity log info
+      allow create: if isSignedIn() && isValidId(eventId) && isValidLoginEvent(request.resource.data) && 
+                    request.resource.data.email == request.auth.token.email;
+      
+      // Update and Delete are completely forbidden for audit immutability
+      allow update, delete: if false;
+    }
+
+    // 3. Notifications Desk (Admin dashboard alerts broadcasts)
+    match /notifications/{notificationId} {
+      allow get, list: if isAdmin();
+      
+      // Authenticated users can write a notifications alert for the Admin
+      allow create: if isSignedIn() && isValidId(notificationId) && isValidNotification(request.resource.data) &&
+                    request.resource.data.email == request.auth.token.email;
+
+      // Only admins can update (e.g., mark as read) or delete notifications
+      allow update: if isAdmin() && isValidId(notificationId) && isValidNotification(request.resource.data);
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+  }
+}

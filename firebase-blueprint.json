@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access control metrics",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "The user's primary email address" },
+        "name": { "type": "string", "description": "User's full name" },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "customer"], "description": "Access control role" },
+        "phone": { "type": "string", "description": "User phone number" },
+        "wallet": { "type": "integer", "description": "Wallet balance in EGP" },
+        "points": { "type": "integer", "description": "Loyalty points earned" },
+        "lastLogin": { "type": "string", "description": "Timestamp of last login" }
+      },
+      "required": ["email", "name", "role", "phone", "wallet", "points"]
+    },
+    "LoginEvent": {
+      "title": "LoginEvent",
+      "description": "Log of login attempts and successes for security audits",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Email of user logging in" },
+        "name": { "type": "string", "description": "Name of user logging in" },
+        "role": { "type": "string", "description": "Assigned role of user" },
+        "timestamp": { "type": "string", "description": "Iso timestamp of the activity" },
+        "ipAddress": { "type": "string", "description": "Client simulated IP routing" },
+        "userAgent": { "type": "string", "description": "Client browser user agent info" }
+      },
+      "required": ["email", "name", "role", "timestamp", "ipAddress", "userAgent"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time alerts broadcast to the Velora admin dashboard",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["registration", "login", "wallet_update"], "description": "Category of system alert" },
+        "messageAr": { "type": "string", "description": "Arabic description of the alert" },
+        "messageEn": { "type": "string", "description": "English description of the alert" },
+        "userName": { "type": "string", "description": "Name of user associated with the event" },
+        "email": { "type": "string", "description": "Email of user associated with the event" },
+        "timestamp": { "type": "string", "description": "Time the event happened" },
+        "read": { "type": "boolean", "description": "Alert read status" }
+      },
+      "required": ["type", "messageAr", "messageEn", "userName", "email", "timestamp", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User directory profiles"
+    },
+    "/login_events/{eventId}": {
+      "schema": "LoginEvent",
+      "description": "Audit logging events data"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "System live notifications"
+    }
+  }
+}

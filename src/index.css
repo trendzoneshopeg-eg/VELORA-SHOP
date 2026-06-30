@@ -1,0 +1,548 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Default Light Mode Variables (Feminine Pastel Luxury) */
+  --velora-bg: #FCF8F5;
+  --velora-bg-dense: #FAF4EE;
+  --velora-text-main: #3F2E2B;
+  --velora-text-muted: #8E7976;
+  --velora-accent: #E58F9E;
+  --velora-accent-hover: #D87A8C;
+  --velora-gold: #E5C396;
+  --velora-card-bg: #FFFFFF;
+  --velora-card-bg-dense: #FAF4EE;
+  --velora-card-border: rgba(229, 143, 158, 0.15);
+  --velora-btn-bg: #D87A8C;
+  --velora-btn-text: #FFFFFF;
+  --velora-glow: rgba(229, 143, 158, 0.12);
+  --velora-bg-grid-1: #FFF2F4;
+  --velora-bg-grid-2: #FAF0E6;
+  --velora-bg-grid-3: #FAF0F8;
+  --velora-orb-1: rgba(253, 202, 201, 0.45);
+  --velora-orb-2: rgba(245, 214, 200, 0.45);
+  --velora-orb-3: rgba(230, 210, 238, 0.35);
+}
+
+.light-theme {
+  --velora-bg: #FCF8F5;
+  --velora-bg-dense: #FAF4EE;
+  --velora-text-main: #3F2E2B;
+  --velora-text-muted: #8E7976;
+  --velora-accent: #E58F9E;
+  --velora-accent-hover: #D87A8C;
+  --velora-gold: #E5C396;
+  --velora-card-bg: #FFFFFF;
+  --velora-card-bg-dense: #FAF4EE;
+  --velora-card-border: rgba(229, 143, 158, 0.15);
+  --velora-btn-bg: #D87A8C;
+  --velora-btn-text: #FFFFFF;
+  --velora-glow: rgba(229, 143, 158, 0.12);
+  --velora-bg-grid-1: #FFF2F4;
+  --velora-bg-grid-2: #FAF0E6;
+  --velora-bg-grid-3: #FAF0F8;
+  --velora-orb-1: rgba(253, 202, 201, 0.45);
+  --velora-orb-2: rgba(245, 214, 200, 0.45);
+  --velora-orb-3: rgba(230, 210, 238, 0.35);
+}
+
+.dark-theme {
+  --velora-bg: #110E10; /* Deep Midnight Velvet Charcoal */
+  --velora-bg-dense: #090708;
+  --velora-text-main: #FDF9F8;
+  --velora-text-muted: #AA9490;
+  --velora-accent: #E58F9E;
+  --velora-accent-hover: #F2A2AF;
+  --velora-gold: #E5C396;
+  --velora-card-bg: #191417;
+  --velora-card-bg-dense: #100C0E;
+  --velora-card-border: rgba(229, 143, 158, 0.22);
+  --velora-btn-bg: #E58F9E;
+  --velora-btn-text: #191417;
+  --velora-glow: rgba(229, 143, 158, 0.25);
+  --velora-bg-grid-1: #0A0809;
+  --velora-bg-grid-2: #141012;
+  --velora-bg-grid-3: #1B1518;
+  --velora-orb-1: rgba(229, 143, 158, 0.14);
+  --velora-orb-2: rgba(229, 195, 150, 0.08);
+  --velora-orb-3: rgba(194, 155, 182, 0.1);
+}
+
+.neon-theme {
+  --velora-bg: #030105; /* Black Cosmic Lavender base */
+  --velora-bg-dense: #010002;
+  --velora-text-main: #FFFAFC;
+  --velora-text-muted: #D1B3C4;
+  --velora-accent: #EC4899; /* Electric Rose Pink */
+  --velora-accent-hover: #F43F5E; /* Cyber Rose Red */
+  --velora-gold: #38BDF8; /* Electric Cyan */
+  --velora-card-bg: rgba(12, 4, 18, 0.72);
+  --velora-card-bg-dense: rgba(5, 1, 8, 0.85);
+  --velora-card-border: rgba(236, 72, 153, 0.28);
+  --velora-btn-bg: linear-gradient(135deg, #EC4899 0%, #F43F5E 50%, #8B5CF6 100%);
+  --velora-btn-text: #FFFFFF;
+  --velora-glow: rgba(236, 72, 153, 0.38);
+  --velora-bg-grid-1: #020004;
+  --velora-bg-grid-2: #10031E;
+  --velora-bg-grid-3: #1A0033;
+  --velora-orb-1: rgba(236, 72, 153, 0.22);
+  --velora-orb-2: rgba(139, 92, 246, 0.22);
+  --velora-orb-3: rgba(56, 189, 248, 0.18);
+}
+
+@theme {
+  /* Dynamic mappings linking tailwind keys directly to CSS variables */
+  --color-brand-neon: var(--velora-accent);
+  --color-brand-orange: var(--velora-accent-hover);
+  --color-brand-gold: var(--velora-gold);
+  --color-brand-accent: var(--velora-accent);
+  --color-cyber-red: var(--velora-accent);
+
+  --color-matte-black: var(--velora-bg);
+  --color-graphite: var(--velora-card-bg);
+  --color-graphite-light: var(--velora-card-bg-dense);
+  --color-soft-gray: var(--velora-text-muted);
+
+  /* Typography Pairing */
+  --font-sans: "Inter", "Cairo", system-ui, sans-serif;
+  --font-mono: "Fira Code", "JetBrains Mono", monospace;
+  --font-display: "Playfair Display", "Cairo", serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--velora-bg);
+    color: var(--velora-text-main);
+    font-family: var(--font-sans);
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Exquisite Typographical Contrast & Visual Rhythm */
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    color: var(--velora-text-main) !important;
+    transition: color 0.6s ease;
+  }
+
+  /* Exquisite form elements override */
+  input, select, textarea {
+    background-color: var(--velora-card-bg) !important;
+    border: 1px solid var(--velora-card-border) !important;
+    color: var(--velora-text-main) !important;
+    border-radius: 14px !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: inset 0 1px 2px rgba(180, 160, 160, 0.03) !important;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--velora-accent) !important;
+    box-shadow: 0 0 0 4px var(--velora-glow) !important;
+  }
+
+  /* Luxury Soft Borders */
+  .border-white\/\[0\.06\], .border-white\/\[0\.08\], .border-white\/\[0\.05\], .border-white\/\[0\.1\] {
+    border-color: var(--velora-card-border) !important;
+  }
+
+  /* Fine buttons */
+  button:not(.nav-tab) {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--velora-bg-dense);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--velora-card-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--velora-accent);
+}
+
+/* Living Silk Liquid Ambient Background Gradient */
+@keyframes silk-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slow-float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(1.2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes slow-float-reverse {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-1.5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Living Fluid silk backing adaptive grid layer */
+.holo-grid-mask {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(-45deg, var(--velora-bg-grid-1) 0%, var(--velora-bg-grid-2) 30%, var(--velora-bg-grid-3) 60%, var(--velora-bg-grid-2) 85%, var(--velora-bg-grid-1) 100%);
+  background-size: 300% 300%;
+  animation: silk-gradient 20s ease-in-out infinite;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+  transition: all 0.6s ease;
+}
+
+/* Subtle organic grain overlay texturing */
+.holo-grid-mask::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(var(--velora-accent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* Smooth motion backdrop circles */
+.digital-fog-layered {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.digital-fog-orb-primary {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 65vw;
+  height: 65vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--velora-orb-1) 0%, transparent 70%) !important;
+  filter: blur(100px);
+  animation: slow-float 26s infinite ease-in-out alternate;
+  transition: background 0.6s ease;
+}
+
+.digital-fog-orb-secondary {
+  position: absolute;
+  bottom: 5%;
+  right: 2%;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--velora-orb-2) 0%, transparent 70%) !important;
+  filter: blur(120px);
+  animation: slow-float-reverse 32s infinite ease-in-out alternate;
+  transition: background 0.6s ease;
+}
+
+.digital-fog-orb-gold {
+  position: absolute;
+  top: 40%;
+  left: 30%;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--velora-orb-3) 0%, transparent 70%) !important;
+  filter: blur(95px);
+  animation: slow-float 22s infinite ease-in-out alternate;
+  transition: background 0.6s ease;
+}
+
+/* High Comfort Satin Ambient Highlights */
+.laser-trail-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--velora-accent) 30%, var(--velora-gold) 70%, transparent) !important;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.25;
+}
+
+.laser-trail-1 {
+  top: 25%;
+  animation: slow-float 16s infinite ease-in-out alternate;
+}
+
+.laser-trail-2 {
+  top: 75%;
+  animation: slow-float-reverse 24s infinite ease-in-out alternate;
+}
+
+/* Neutralize and redesign scanline utilities to match smooth luxury */
+.scanline-overlay {
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(229, 143, 158, 0.02) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.01), rgba(0, 255, 0, 0.005), rgba(0, 0, 255, 0.01)) !important;
+  background-size: 100% 4px, 6px 100% !important;
+}
+
+/* Glassmorphism Surface Curation */
+.glass-surface {
+  background: var(--velora-card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--velora-card-border);
+  box-shadow: 0 4px 24px rgba(180, 150, 140, 0.05);
+  color: var(--velora-text-main);
+}
+
+.glass-surface-dense {
+  background: var(--velora-card-bg-dense);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--velora-card-border);
+  box-shadow: 0 10px 40px rgba(180, 150, 140, 0.08);
+  color: var(--velora-text-main);
+}
+
+/* Elite Luxury Glass Box */
+.glass-premium {
+  background: var(--velora-card-bg) !important;
+  backdrop-filter: blur(20px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(110%) !important;
+  border: 1px solid var(--velora-card-border) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    0 8px 32px rgba(180, 150, 145, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  color: var(--velora-text-main) !important;
+}
+
+.glass-premium:hover {
+  background: var(--velora-card-bg) !important;
+  border-color: var(--velora-accent) !important;
+  box-shadow: 
+    0 18px 45px rgba(180, 150, 145, 0.09),
+    0 0 20px var(--velora-glow),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+.glass-premium-accent {
+  background: rgba(255, 242, 244, 0.35) !important;
+  backdrop-filter: blur(20px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+  border: 1px solid var(--velora-accent) !important;
+  box-shadow: 
+    0 12px 35px rgba(180, 150, 145, 0.06),
+    0 0 15px var(--velora-glow);
+  color: var(--velora-text-main) !important;
+}
+
+/* Velvet Rose Gold Glow */
+.neon-glow-red {
+  box-shadow: 0 0 20px var(--velora-glow), 0 0 40px rgba(229, 143, 158, 0.04) !important;
+}
+
+.neon-glow-strong {
+  box-shadow: 0 0 30px var(--velora-glow), 0 0 60px rgba(229, 143, 158, 0.08) !important;
+}
+
+.neon-border-red {
+  border-color: var(--velora-accent) !important;
+}
+
+.text-glow-red {
+  text-shadow: 0 0 8px var(--velora-accent) !important;
+}
+
+/* Cascade Class Maps ensuring high-fidelity light, dark, and neon adaptive feel */
+#app-theme-host .bg-matte-black, 
+#app-theme-host .bg-neutral-900, 
+#app-theme-host .bg-[#030303], 
+#app-theme-host .bg-[#0C0C10], 
+#app-theme-host .bg-[#0b0b0f],
+#app-theme-host .bg-[#0C0C10]/80 {
+  background-color: var(--velora-bg) !important;
+  color: var(--velora-text-main) !important;
+}
+
+#app-theme-host .bg-graphite, #app-theme-host .bg-[#08080C], #app-theme-host .bg-[#151515] {
+  background-color: var(--velora-card-bg) !important;
+  color: var(--velora-text-main) !important;
+}
+
+#app-theme-host .bg-graphite-light, #app-theme-host .bg-[#121218] {
+  background-color: var(--velora-card-bg-dense) !important;
+  color: var(--velora-text-main) !important;
+}
+
+#app-theme-host .text-white, 
+#app-theme-host .text-[#F8F6F2], 
+#app-theme-host .text-zinc-100, 
+#app-theme-host .text-zinc-200, 
+#app-theme-host .text-zinc-300, 
+#app-theme-host .text-neutral-100 {
+  color: var(--velora-text-main) !important;
+}
+
+#app-theme-host .text-gray-400, 
+#app-theme-host .text-slate-400, 
+#app-theme-host .text-slate-500, 
+#app-theme-host .text-zinc-400, 
+#app-theme-host .text-zinc-500 {
+  color: var(--velora-text-muted) !important;
+}
+
+#app-theme-host .text-[#FF2D85], 
+#app-theme-host .text-[#E31C5F], 
+#app-theme-host .text-brand-orange, 
+#app-theme-host .text-brand-neon {
+  color: var(--velora-accent) !important;
+}
+
+/* Premium Product Card Visuality */
+.product-card {
+  background: var(--velora-card-bg) !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--velora-card-border) !important;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(180, 150, 140, 0.04) !important;
+}
+
+.product-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: var(--velora-accent) !important;
+  box-shadow: 
+    0 15px 40px rgba(180, 150, 140, 0.1),
+    0 0 25px var(--velora-glow) !important;
+}
+
+/* Hologram Visual Jewelry Accents */
+.hologram-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.holo-element {
+  position: absolute;
+  color: var(--velora-accent) !important;
+  opacity: 0.18 !important;
+  filter: drop-shadow(0 0 10px var(--velora-glow)) !important;
+  transition: all 1s ease-in-out;
+}
+
+.holo-element-gold {
+  position: absolute;
+  color: var(--velora-gold) !important;
+  opacity: 0.2 !important;
+  filter: drop-shadow(0 0 10px var(--velora-gold)) !important;
+}
+
+.holo-element-rose {
+  position: absolute;
+  color: var(--velora-accent) !important;
+  opacity: 0.18 !important;
+  filter: drop-shadow(0 0 10px var(--velora-glow)) !important;
+}
+
+.holo-animated-1 { animation: slow-float 18s infinite alternate ease-in-out; }
+.holo-animated-2 { animation: slow-float-reverse 22s infinite alternate ease-in-out; }
+.holo-animated-3 { animation: slow-float 26s infinite alternate ease-in-out; }
+.holo-animated-4 { animation: slow-float-reverse 30s infinite alternate ease-in-out; }
+
+/* Custom Shimmer/Satin Highlights */
+@keyframes holo-shimmer {
+  0% { transform: translate(-100%, -100%) rotate(-45deg); opacity: 0; }
+  15% { opacity: 0.15; }
+  35% { transform: translate(100%, 100%) rotate(-45deg); opacity: 0; }
+  100% { transform: translate(100%, 100%) rotate(-45deg); opacity: 0; }
+}
+
+.hologram-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-shine::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: linear-gradient(
+    45deg,
+    transparent 42%,
+    var(--velora-card-border) 45%,
+    var(--velora-gold) 50%,
+    var(--velora-card-border) 55%,
+    transparent 58%
+  ) !important;
+  transform: rotate(-45deg);
+  pointer-events: none;
+  z-index: 5;
+  animation: holo-shimmer 8s infinite ease-in-out;
+}
+
+/* Luxury Couture Pill Action Buttons */
+#app-theme-host .bg-brand-orange, 
+#app-theme-host .bg-brand-neon, 
+#app-theme-host .bg-[#E4B53D], 
+#app-theme-host .bg-[#FF2D85], 
+#app-theme-host .bg-cyber-red,
+#app-theme-host .bg-[#E31C5F] {
+  background: var(--velora-btn-bg) !important;
+  color: var(--velora-btn-text) !important;
+  border-radius: 9999px !important;
+  transition: all 0.35s ease-in-out !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  box-shadow: 0 4px 14px var(--velora-glow) !important;
+  border: none !important;
+}
+
+#app-theme-host .bg-brand-orange:hover, 
+#app-theme-host .bg-brand-neon:hover, 
+#app-theme-host .bg-[#E4B53D]:hover, 
+#app-theme-host .bg-[#FF2D85]:hover, 
+#app-theme-host .bg-cyber-red:hover,
+#app-theme-host .bg-[#E31C5F]:hover {
+  background: var(--velora-btn-bg) !important;
+  filter: brightness(0.9) !important;
+  box-shadow: 0 6px 20px var(--velora-glow) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+/* Hover-scale utilities and glow lines mapped cleanly */
+.glow-gold-hover:hover {
+  box-shadow: 0 0 25px var(--velora-gold);
+  border-color: var(--velora-gold) !important;
+}
+
+.glow-orange-outline {
+  border-color: var(--velora-card-border);
+}
+
+.glow-orange-outline:hover {
+  border-color: var(--velora-accent) !important;
+  box-shadow: 0 0 20px var(--velora-glow);
+}
+
+.futurism-overlay {
+  background: radial-gradient(circle at 50% 50%, rgba(229, 143, 158, 0.05) 0%, transparent 80%);
+}
